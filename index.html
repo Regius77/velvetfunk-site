@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Velvet Funk | Neo soul and R&amp;B</title>
-<meta name="description" content="Velvet Funk, neo soul and R&amp;B from Detroit. Might As Well is out now.">
+<meta name="description" content="Velvet Funk, neo soul and R&amp;B from Detroit. First Cold Night is out now.">
 <link rel="canonical" href="https://velvetfunk.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Velvet Funk">
 <meta property="og:url" content="https://velvetfunk.com/">
 <meta property="og:title" content="Velvet Funk">
-<meta property="og:description" content="Might As Well is out now.">
-<meta property="og:image" content="https://velvetfunk.com/assets/og-maw-1200x630.jpg">
+<meta property="og:description" content="First Cold Night is out now.">
+<meta property="og:image" content="https://velvetfunk.com/assets/og-fcn-1200x630.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Might As Well cover art">
+<meta property="og:image:alt" content="First Cold Night cover art">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Velvet Funk">
-<meta name="twitter:description" content="Might As Well is out now.">
-<meta name="twitter:image" content="https://velvetfunk.com/assets/og-maw-1200x630.jpg">
-<meta name="twitter:image:alt" content="Might As Well cover art">
+<meta name="twitter:description" content="First Cold Night is out now.">
+<meta name="twitter:image" content="https://velvetfunk.com/assets/og-fcn-1200x630.jpg">
+<meta name="twitter:image:alt" content="First Cold Night cover art">
 <meta name="theme-color" content="#0f0b0a">
 <meta name="color-scheme" content="dark">
 <meta property="og:locale" content="en_US">
@@ -28,8 +28,8 @@
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/img/hero-maw-m.webp" fetchpriority="high" media="not all and (min-width:900px) and (min-aspect-ratio:1/1)">
-<link rel="preload" as="image" href="assets/img/hero-maw-d.webp" fetchpriority="high" media="(min-width:900px) and (min-aspect-ratio:1/1)">
+<link rel="preload" as="image" href="assets/img/hero-fcn-m.webp" fetchpriority="high" media="not all and (min-width:900px) and (min-aspect-ratio:1/1)">
+<link rel="preload" as="image" href="assets/img/hero-fcn-d.webp" fetchpriority="high" media="(min-width:900px) and (min-aspect-ratio:1/1)">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,8 +37,8 @@
   "name": "Velvet Funk",
   "url": "https://velvetfunk.com/",
   "genre": ["Neo soul", "R&B", "Funk"],
-  "description": "Velvet Funk, neo soul and R&B from Detroit. Might As Well is out now.",
-  "image": "https://velvetfunk.com/assets/og-maw-1200x630.jpg",
+  "description": "Velvet Funk, neo soul and R&B from Detroit. First Cold Night is out now.",
+  "image": "https://velvetfunk.com/assets/og-fcn-1200x630.jpg",
   "sameAs": [
     "https://open.spotify.com/artist/1oCgOGxyjqDexacJlm9Scu",
     "https://music.apple.com/us/artist/velvet-funk/1751124918",
@@ -84,6 +84,9 @@ a{color:inherit}
 .top::after{content:"";position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(to bottom,rgba(15,11,10,0),rgba(15,11,10,.45) 35%,rgba(15,11,10,.85) 80%);pointer-events:none}
 video.plate,.hv video,.cover video{opacity:0;pointer-events:none}
 video.plate.on,.hv video.on{opacity:1}
+/* FCN has no video yet: while the hero shows it, the loop is hidden and its still stays; the loop fades in again for the next song */
+.hv video{transition:opacity .5s}
+.hv.still video,.hv.still video.on{opacity:0}
 
 /* ---------- the basement wall ---------- */
 .walk{position:relative;height:160svh}
@@ -349,21 +352,28 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ivory);outline-offs
 <body>
 
 <section class="top" aria-label="Velvet Funk">
-  <div class="hv">
+  <div class="hv still" id="hv">
     <picture>
-      <source id="hero-src-d" media="(min-width:900px) and (min-aspect-ratio:1/1)" srcset="assets/img/hero-maw-d.webp" width="864" height="1080">
-      <img id="hero-img" src="assets/img/hero-maw-m.webp" width="720" height="1568" alt="Mike laughing on a rooftop photo set in a dark green double-breasted suit, a small microphone in his hand, a mint backdrop and a softbox behind him." fetchpriority="high" decoding="async">
+      <source id="hero-src-d" media="(min-width:900px) and (min-aspect-ratio:1/1)" srcset="assets/img/hero-fcn-d.webp" width="864" height="1080">
+      <img id="hero-img" src="assets/img/hero-fcn-m.webp" width="720" height="1568" alt="Mike laughing in a mustard wool overcoat and a black turtleneck, seated on a stack of striped pool loungers on a rooftop at night, a silver boombox beside him." fetchpriority="high" decoding="async">
     </picture>
     <video id="hero-v" autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"
-      data-m="assets/video/hero-trio-m" data-d="assets/video/hero-trio-d" data-sc="3.708" data-cftf="9.333" data-maw="13.583" data-sc-start="3.917" data-cftf-start="9.667"></video>
+      data-m="assets/video/hero-trio-m" data-d="assets/video/hero-trio-d" data-sc="3.708" data-cftf="8.85" data-maw="13.583" data-sc-start="3.917" data-cftf-start="9.667"></video>
   </div>
   <header class="hero">
     <img class="logo" src="assets/img/logo-ivory.webp" width="800" height="174" alt="Velvet Funk">
     <div class="release">
       <div class="slides">
-        <div class="slide on" data-song="maw">
+        <div class="slide on" data-song="fcn">
           <span class="label">New single</span>
-          <h1 class="row">Might as <span class="key hl">well</span></h1>
+          <h1 class="row">First cold <span class="key hl">night</span></h1>
+          <div class="listen">
+            <a class="btn" href="go/firstcoldnight/">Listen</a>
+          </div>
+        </div>
+        <div class="slide" data-song="maw">
+          <span class="label">Out now</span>
+          <p class="row title">Might as <span class="key hl">well</span></p>
           <div class="listen">
             <a class="btn" href="go/mightaswell/">Listen</a>
           </div>
@@ -375,25 +385,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ivory);outline-offs
             <a class="btn" href="go/sundaycalls/">Listen</a>
           </div>
         </div>
-        <div class="slide" data-song="cftf">
-          <span class="label">Out now</span>
-          <p class="row title">Can't fake the <span class="key hl">fire</span></p>
-          <div class="listen">
-            <a class="btn" href="go/ytm/">Listen on YouTube Music</a>
-            <button class="more" type="button" aria-expanded="false" aria-controls="p-hero" data-listen>More platforms</button>
-          </div>
-          <ul class="platforms" id="p-hero">
-            <li><a href="go/ytm/">YouTube Music</a></li>
-            <li><a href="go/spotify/">Spotify</a></li>
-            <li><a href="go/apple/">Apple Music</a></li>
-            <li><a href="go/lyric/">Lyric video</a></li>
-          </ul>
-        </div>
       </div>
       <div class="switch" role="group" aria-label="Choose a song">
-        <button type="button" data-to="maw" aria-pressed="true">Might As Well</button>
+        <button type="button" data-to="fcn" aria-pressed="true">First Cold Night</button>
+        <button type="button" data-to="maw" aria-pressed="false">Might As Well</button>
         <button type="button" data-to="sc" aria-pressed="false">Sunday Calls</button>
-        <button type="button" data-to="cftf" aria-pressed="false">Can't Fake The Fire</button>
         <button type="button" class="hold" hidden aria-pressed="false">Pause</button>
       </div>
     </div>
@@ -434,6 +430,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ivory);outline-offs
     <h2 class="row" id="h-releases">Releases</h2>
     <ul class="drops">
       <li>
+        <div class="cover"><img src="assets/img/cover-first-cold-night-1200.webp" srcset="assets/img/cover-first-cold-night-560.webp 560w, assets/img/cover-first-cold-night-1200.webp 1200w" sizes="(min-width:900px) 25vw, calc(50vw - 24px)" style="object-position:70% 50%" width="1200" height="1200" alt="First Cold Night cover" loading="lazy" decoding="async"></div>
+        <h3 class="row">First Cold Night</h3>
+        <span class="when"><b>Out now</b></span>
+        <div class="links"><a href="go/firstcoldnight/">Listen</a></div>
+      </li>
+      <li>
         <div class="cover"><img src="assets/img/cover-might-as-well-1200.webp" width="1200" height="1200" alt="Might As Well cover" loading="lazy" decoding="async"></div>
         <h3 class="row">Might As Well</h3>
         <span class="when"><b>Out now</b></span>
@@ -455,11 +457,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ivory);outline-offs
         <div class="cover"><img src="assets/img/cover-sweet-escape.webp" width="560" height="560" alt="Sweet Escape cover" loading="lazy" decoding="async"></div>
         <h3 class="row">Sweet Escape</h3>
         <div class="links"><a href="https://open.spotify.com/track/2wBnpEdMuR5kdF0ifKbwbV">Spotify</a><a href="https://music.apple.com/us/album/sweet-escape/1825002549?i=1825002550">Apple Music</a><a href="https://music.youtube.com/watch?v=FWPfFEq84qY">YouTube Music</a></div>
-      </li>
-      <li>
-        <div class="cover"><img src="assets/img/cover-stuck-on-you.webp" width="560" height="560" alt="Stuck On You cover" loading="lazy" decoding="async"></div>
-        <h3 class="row">Stuck On You</h3>
-        <div class="links"><a href="https://music.youtube.com/watch?v=-JIVexL5Dx4">YouTube Music</a><a href="https://open.spotify.com/track/0NMdsJ1xYzR7O3ogP1Qkru">Spotify</a></div>
       </li>
     </ul>
     <p class="all-music"><a class="row" href="music/">All music</a></p>
@@ -487,9 +484,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ivory);outline-offs
 </main>
 
 <div class="bar" id="bar" aria-hidden="true">
-  <img src="assets/img/cover-maw-96.webp" width="44" height="44" alt="" decoding="async">
-  <div class="t">Might As Well</div>
-  <a class="btn" href="go/mightaswell/" tabindex="-1">Listen</a>
+  <img src="assets/img/cover-fcn-96.webp" width="44" height="44" alt="" decoding="async">
+  <div class="t">First Cold Night</div>
+  <a class="btn" href="go/firstcoldnight/" tabindex="-1">Listen</a>
 </div>
 
 <script>
@@ -558,21 +555,22 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ivory);outline-offs
     if (walk) watch(walk, wallV, function(){ return wallV.getAttribute(portrait.matches ? 'data-p' : 'data-l'); }, function(){ return wall.complete ? wall.currentSrc : ''; }, '0px 0px -25% 0px');
   }
 
-  // Hero a tre brani: un solo loop (Might As Well -> Sunday Calls -> Can't Fake The Fire -> Might As Well); titolo e Listen seguono il video.
+  // Hero a tre brani: First Cold Night (fermo immagine, il suo video non c'e' ancora) -> Might As Well -> Sunday Calls. Il loop e' quello del trio (MAW 0-3,7 s, SC 3,9-9,3 s); da 8,85 s a 13,6 s (fine di SC e tratto che era di CFTF) il video e' nascosto e resta il fermo di FCN. Titolo e Listen seguono il video.
   var slides = document.querySelectorAll('.slide'), sw = document.querySelectorAll('.switch [data-to]'), hold = document.querySelector('.switch .hold');
-  var T_SC = +heroV.getAttribute('data-sc'), T_CFTF = +heroV.getAttribute('data-cftf'), T_MAW = +heroV.getAttribute('data-maw');
-  var T_IN = {maw: 0, sc: +heroV.getAttribute('data-sc-start'), cftf: +heroV.getAttribute('data-cftf-start')};
-  var POSTER = {maw: ['assets/img/hero-maw-m.webp', 'assets/img/hero-maw-d.webp', 'Mike laughing on a rooftop photo set in a dark green double-breasted suit, a small microphone in his hand, a mint backdrop and a softbox behind him.'],
-                sc: ['assets/img/hero-sc-m.webp', 'assets/img/hero-sc-d.webp', 'Mike in a doorway on a cream wall phone, the coiled cord across the frame.'],
-                cftf: ['assets/img/hero-cftf-m.webp', 'assets/img/hero-cftf-d.webp', 'Mike in a brown leather jacket and a woman with a magenta afro in a black slip dress at a basement party under red light.']};
-  var song = 'maw';
+  var T_SC = +heroV.getAttribute('data-sc'), T_FCN = +heroV.getAttribute('data-cftf'), T_MAW = +heroV.getAttribute('data-maw');
+  var T_IN = {maw: 0, sc: +heroV.getAttribute('data-sc-start'), fcn: 9.5};
+  var POSTER = {fcn: ['assets/img/hero-fcn-m.webp', 'assets/img/hero-fcn-d.webp', 'Mike laughing in a mustard wool overcoat and a black turtleneck, seated on a stack of striped pool loungers on a rooftop at night, a silver boombox beside him.'],
+                maw: ['assets/img/hero-maw-m.webp', 'assets/img/hero-maw-d.webp', 'Mike laughing on a rooftop photo set in a dark green double-breasted suit, a small microphone in his hand, a mint backdrop and a softbox behind him.'],
+                sc: ['assets/img/hero-sc-m.webp', 'assets/img/hero-sc-d.webp', 'Mike in a doorway on a cream wall phone, the coiled cord across the frame.']};
+  var song = 'fcn', hv = document.getElementById('hv');
   function setSong(k){
     if (k === song) return; song = k;
     slides.forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-song') === k); });
     sw.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-to') === k); });
+    poster(k); hv.classList.toggle('still', k === 'fcn');
     document.querySelectorAll('[data-listen]').forEach(function(b){ var ul = document.getElementById(b.getAttribute('aria-controls')); ul.classList.remove('open'); b.setAttribute('aria-expanded', false); });
   }
-  function songAt(t){ return (t >= T_SC && t < T_CFTF) ? 'sc' : (t >= T_CFTF && t < T_MAW) ? 'cftf' : 'maw'; }
+  function songAt(t){ return (t >= T_SC && t < T_FCN) ? 'sc' : (t >= T_FCN && t < T_MAW) ? 'fcn' : 'maw'; }
   function videoOn(){ return heroV.classList.contains('on') && !heroV.hasAttribute('data-bad'); }
   function poster(k){ heroImg.src = POSTER[k][0]; heroSrcD.srcset = POSTER[k][1]; heroImg.alt = POSTER[k][2]; }
   // il testo legge il fotogramma mostrato (requestVideoFrameCallback), altrimenti timeupdate
@@ -584,6 +582,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ivory);outline-offs
     ['timeupdate', 'seeked'].forEach(function(e){ heroV.addEventListener(e, function(){ setSong(songAt(heroV.currentTime)); }); });
     hold.hidden = false;
   }
+  heroV.addEventListener('loadedmetadata', function(){ if (!heroV.__started){ heroV.__started = true; heroV.currentTime = T_IN.fcn; } });
   sw.forEach(function(b){
     b.addEventListener('click', function(){
       var k = b.getAttribute('data-to');
