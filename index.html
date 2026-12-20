@@ -347,6 +347,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ivory);outline-offs
   .btn:active{transform:none}
   .crew figure:hover img,.drops li:hover .cover img{transform:none}
 }
+/* top3 20/12: card cliccabili verso la pagina brano, copertina grande quadrata (il logo resta intero), sesta uscita su una riga a parte */
+.card{display:block;text-decoration:none;color:inherit}
+.card:hover h3{color:#F0AF76}
+@media (min-width:900px){
+  .drops li:first-child .cover{flex:none;aspect-ratio:1}
+}
+.drops li:nth-child(6){grid-column:1 / -1}
+.drops li:nth-child(6) .card{display:flex;align-items:center;gap:16px}
+.drops li:nth-child(6) .cover{width:clamp(88px,12vw,140px);flex:none}
+.drops li:nth-child(6) h3{margin:0}
+/* top3 20/12: il bottone dell'hero nomina il brano, le piattaforme in piccolo sotto */
+.also{margin:10px 0 0;font-size:14px;color:var(--ivory-2)}
+.also a{display:inline-block;padding:12px 0;color:var(--ivory);text-underline-offset:4px;text-decoration-color:rgba(246,244,241,.45)}
+.also a:hover{color:#F0AF76}
+@media (max-width:480px){.hero .btn{font-size:15px;padding:14px 22px}}
 </style>
 </head>
 <body>
@@ -368,22 +383,25 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ivory);outline-offs
           <span class="label">New single</span>
           <h1 class="row">Leave it on <span class="key hl">read</span></h1>
           <div class="listen">
-            <a class="btn" href="go/leaveitonread/">Listen</a>
+            <a class="btn" href="go/leaveitonread/">Listen to Leave It On Read</a>
           </div>
+          <p class="also"><a href="go/leave-it-on-read/spotify/">Spotify</a> · <a href="go/leave-it-on-read/ytm/">YouTube Music</a> · <a href="go/leave-it-on-read/apple/">Apple Music</a></p>
         </div>
         <div class="slide" data-song="fcn">
           <span class="label">Out now</span>
           <p class="row title">First cold <span class="key hl">night</span></p>
           <div class="listen">
-            <a class="btn" href="go/firstcoldnight/">Listen</a>
+            <a class="btn" href="go/firstcoldnight/">Listen to First Cold Night</a>
           </div>
+          <p class="also"><a href="go/first-cold-night/spotify/">Spotify</a> · <a href="go/first-cold-night/ytm/">YouTube Music</a> · <a href="go/first-cold-night/apple/">Apple Music</a></p>
         </div>
         <div class="slide" data-song="maw">
           <span class="label">Out now</span>
           <p class="row title">Might as <span class="key hl">well</span></p>
           <div class="listen">
-            <a class="btn" href="go/mightaswell/">Listen</a>
+            <a class="btn" href="go/mightaswell/">Listen to Might As Well</a>
           </div>
+          <p class="also"><a href="go/might-as-well/spotify/">Spotify</a> · <a href="go/might-as-well/ytm/">YouTube Music</a> · <a href="go/might-as-well/apple/">Apple Music</a></p>
         </div>
       </div>
       <div class="switch" role="group" aria-label="Choose a song">
@@ -430,39 +448,47 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ivory);outline-offs
     <h2 class="row" id="h-releases">Releases</h2>
     <ul class="drops">
       <li>
-        <div class="cover"><img src="assets/img/cover-leave-it-on-read-1200.webp" srcset="assets/img/cover-leave-it-on-read-560.webp 560w, assets/img/cover-leave-it-on-read-1200.webp 1200w" sizes="(min-width:900px) 25vw, calc(50vw - 24px)" style="object-position:30% 50%" width="1200" height="1200" alt="Leave It On Read cover" loading="lazy" decoding="async"></div>
-        <h3 class="row">Leave It On Read</h3>
-        <span class="when"><b>Out now</b></span>
-        <div class="links"><a href="go/leaveitonread/">Listen</a></div>
+        <a class="card" href="songs/leave-it-on-read/">
+          <div class="cover"><img src="assets/img/cover-leave-it-on-read-1200.webp" srcset="assets/img/cover-leave-it-on-read-560.webp 560w, assets/img/cover-leave-it-on-read-1200.webp 1200w" sizes="(min-width:900px) 25vw, calc(50vw - 24px)" width="1200" height="1200" alt="" loading="lazy" decoding="async"></div>
+          <h3 class="row">Leave It On Read</h3>
+        </a>
+        <span class="when"><b>New</b></span>
+        <div class="links"><a href="go/leaveitonread/">Listen</a><a href="songs/leave-it-on-read/#lyrics">Lyrics</a></div>
       </li>
       <li>
-        <div class="cover"><img src="assets/img/cover-first-cold-night-1200.webp" srcset="assets/img/cover-first-cold-night-560.webp 560w, assets/img/cover-first-cold-night-1200.webp 1200w" sizes="(min-width:900px) 25vw, calc(50vw - 24px)" style="object-position:70% 50%" width="1200" height="1200" alt="First Cold Night cover" loading="lazy" decoding="async"></div>
-        <h3 class="row">First Cold Night</h3>
-        <span class="when"><b>Out now</b></span>
-        <div class="links"><a href="go/firstcoldnight/">Listen</a></div>
+        <a class="card" href="songs/first-cold-night/">
+          <div class="cover"><img src="assets/img/cover-first-cold-night-1200.webp" srcset="assets/img/cover-first-cold-night-560.webp 560w, assets/img/cover-first-cold-night-1200.webp 1200w" sizes="(min-width:900px) 25vw, calc(50vw - 24px)" style="object-position:70% 50%" width="1200" height="1200" alt="" loading="lazy" decoding="async"></div>
+          <h3 class="row">First Cold Night</h3>
+        </a>
+        <div class="links"><a href="go/firstcoldnight/">Listen</a><a href="songs/first-cold-night/#lyrics">Lyrics</a></div>
       </li>
       <li>
-        <div class="cover"><img src="assets/img/cover-might-as-well-1200.webp" width="1200" height="1200" alt="Might As Well cover" loading="lazy" decoding="async"></div>
-        <h3 class="row">Might As Well</h3>
-        <span class="when"><b>Out now</b></span>
-        <div class="links"><a href="go/mightaswell/">Listen</a></div>
+        <a class="card" href="songs/might-as-well/">
+          <div class="cover"><img src="assets/img/cover-might-as-well-1200.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async"></div>
+          <h3 class="row">Might As Well</h3>
+        </a>
+        <div class="links"><a href="go/mightaswell/">Listen</a><a href="songs/might-as-well/#lyrics">Lyrics</a></div>
       </li>
       <li>
-        <div class="cover"><img src="assets/img/cover-sunday-calls-1200.webp" srcset="assets/img/cover-sunday-calls.webp 560w, assets/img/cover-sunday-calls-1200.webp 1200w" sizes="(min-width:900px) 25vw, calc(50vw - 24px)" width="1200" height="1200" alt="Sunday Calls cover" loading="lazy" decoding="async"></div>
-        <h3 class="row">Sunday Calls</h3>
-        <span class="when"><b>Out now</b></span>
-        <div class="links"><a href="go/sundaycalls/">Listen</a></div>
+        <a class="card" href="songs/sunday-calls/">
+          <div class="cover"><img src="assets/img/cover-sunday-calls-1200.webp" srcset="assets/img/cover-sunday-calls.webp 560w, assets/img/cover-sunday-calls-1200.webp 1200w" sizes="(min-width:900px) 25vw, calc(50vw - 24px)" width="1200" height="1200" alt="" loading="lazy" decoding="async"></div>
+          <h3 class="row">Sunday Calls</h3>
+        </a>
+        <div class="links"><a href="go/sundaycalls/">Listen</a><a href="songs/sunday-calls/#lyrics">Lyrics</a></div>
       </li>
       <li>
-        <div class="cover"><img src="assets/img/cover-cftf.webp" srcset="assets/img/cant-fake-the-fire-560.webp 560w, assets/img/cover-cftf.webp 1200w" sizes="(min-width:900px) 25vw, calc(50vw - 24px)" width="1200" height="1200" alt="Can't Fake The Fire cover" loading="lazy" decoding="async"></div>
-        <h3 class="row">Can't Fake The Fire</h3>
-        <span class="when"><b>Out now</b></span>
-        <div class="links"><a href="go/ytm/">YouTube Music</a><a href="go/spotify/">Spotify</a><a href="go/apple/">Apple Music</a><a href="go/lyric/">Lyric video</a></div>
+        <a class="card" href="songs/cant-fake-the-fire/">
+          <div class="cover"><img src="assets/img/cover-cftf.webp" srcset="assets/img/cant-fake-the-fire-560.webp 560w, assets/img/cover-cftf.webp 1200w" sizes="(min-width:900px) 25vw, calc(50vw - 24px)" width="1200" height="1200" alt="" loading="lazy" decoding="async"></div>
+          <h3 class="row">Can't Fake The Fire</h3>
+        </a>
+        <div class="links"><a href="go/cant-fake-the-fire/ytm/">Listen</a><a href="songs/cant-fake-the-fire/#lyrics">Lyrics</a><a href="go/lyric/">Lyric video</a></div>
       </li>
       <li>
-        <div class="cover"><img src="assets/img/cover-sweet-escape.webp" width="560" height="560" alt="Sweet Escape cover" loading="lazy" decoding="async"></div>
-        <h3 class="row">Sweet Escape</h3>
-        <div class="links"><a href="https://open.spotify.com/track/2wBnpEdMuR5kdF0ifKbwbV">Spotify</a><a href="https://music.apple.com/us/album/sweet-escape/1825002549?i=1825002550">Apple Music</a><a href="https://music.youtube.com/watch?v=FWPfFEq84qY">YouTube Music</a></div>
+        <a class="card" href="songs/sweet-escape/">
+          <div class="cover"><img src="assets/img/cover-sweet-escape.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></div>
+          <h3 class="row">Sweet Escape</h3>
+        </a>
+        <div class="links"><a href="go/sweet-escape/ytm/">Listen</a><a href="songs/sweet-escape/#lyrics">Lyrics</a></div>
       </li>
     </ul>
     <p class="all-music"><a class="row" href="music/">All music</a></p>
@@ -571,7 +597,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ivory);outline-offs
                 maw: ['assets/img/hero-maw-m.webp', 'assets/img/hero-maw-d.webp', 'Mike laughing on a rooftop photo set in a dark green double-breasted suit, a small microphone in his hand, a mint backdrop and a softbox behind him.'],
                 sc: ['assets/img/hero-sc-m.webp', 'assets/img/hero-sc-d.webp', 'Mike in a doorway on a cream wall phone, the coiled cord across the frame.']};
   var song = 'lior', hv = document.getElementById('hv');
+  var seen = {}, lock = null;
+  function lockTo(k){ lock = k; heroV.__held = (k !== 'maw'); hold.hidden = heroV.__held; hold.setAttribute('aria-pressed', false); hold.textContent = 'Pause'; if (heroV.__held){ heroV.removeAttribute('autoplay'); heroV.pause(); } else play(heroV); }
   function setSong(k){
+    if (lock && k !== lock) k = lock;
+    seen[k] = true;
+    if (!lock && k === 'lior' && seen.maw && seen.fcn){ setSong2(k); lockTo('lior'); return; }
+    setSong2(k);
+  }
+  function setSong2(k){
     if (k === song) return; song = k;
     slides.forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-song') === k); });
     sw.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-to') === k); });
@@ -584,18 +618,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ivory);outline-offs
   // il testo legge il fotogramma mostrato (requestVideoFrameCallback), altrimenti timeupdate
   if (VID){
     if ('requestVideoFrameCallback' in heroV){
-      var tick = function(now, m){ setSong(songAt(m.mediaTime)); heroV.requestVideoFrameCallback(tick); };
+      var tick = function(now, m){ if (lock === 'maw' && m.mediaTime >= T_SC - 0.12) heroV.currentTime = 0; setSong(songAt(m.mediaTime)); heroV.requestVideoFrameCallback(tick); };
       heroV.requestVideoFrameCallback(tick);
     }
     ['timeupdate', 'seeked'].forEach(function(e){ heroV.addEventListener(e, function(){ setSong(songAt(heroV.currentTime)); }); });
+    heroV.addEventListener('timeupdate', function(){ if (lock === 'maw' && heroV.currentTime >= T_SC - 0.3) heroV.currentTime = 0; });
     hold.hidden = false;
   }
   heroV.addEventListener('loadedmetadata', function(){ if (!heroV.__started){ heroV.__started = true; heroV.currentTime = T_IN.lior; } });
   sw.forEach(function(b){
     b.addEventListener('click', function(){
       var k = b.getAttribute('data-to');
+      lock = null;
       if (videoOn()){ heroV.currentTime = T_IN[k]; setSong(k); }
       else { poster(k); setSong(k); }
+      lockTo(k);
     });
   });
   hold.addEventListener('click', function(){

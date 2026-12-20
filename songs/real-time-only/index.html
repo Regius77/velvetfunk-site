@@ -100,6 +100,33 @@ footer .credit{color:var(--ivory)}
 .start h2,h2.archive{margin:0 0 18px;font-size:clamp(34px,4.4vw,60px)}
 h2.archive{margin-bottom:10px}
 .wall .ext{font-size:12px;opacity:.7}
+/* top3 20/12: colonna ferma su desktop, barra Listen sul telefono, prossimo brano e follow */
+.song h1.row .key{font-size:1.18em;text-transform:lowercase}
+.side .listen{margin-top:4px}
+.body .lyrics{margin-top:clamp(40px,6vw,80px)}
+@media(min-width:860px){.body > .credits:first-child{margin-top:0}}
+@media(min-width:860px){.song{grid-template-columns:minmax(0,400px) 1fr;gap:clamp(40px,5vw,80px)}.song .side h1.row{font-size:clamp(44px,4.6vw,72px)}.body .lyrics{margin-top:0}}
+@media(min-width:860px) and (min-height:760px){.song .side{position:sticky;top:24px}}
+.upnext{margin-top:clamp(48px,7vw,88px);padding-top:24px;border-top:1px solid var(--line)}
+.upnext .label{margin:0 0 14px}
+.nx{display:flex;align-items:center;gap:16px;text-decoration:none}
+.nx img{width:88px;height:88px;border-radius:2px;flex:none}
+.nx .row{font-size:clamp(28px,3vw,42px)}
+.nx:hover .row{color:#F0AF76}
+.follow{margin:28px 0 0;font-size:15px;color:var(--ivory-2)}
+.follow a{color:var(--ivory);text-underline-offset:4px;display:inline-block;padding:6px 0}
+.all{margin:18px 0 0;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.all a{text-decoration:none;border-bottom:1px solid var(--line)}
+.all a::after{content:" \2192"}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;height:calc(60px + env(safe-area-inset-bottom));padding:8px var(--gutter) calc(8px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;background:rgba(15,11,10,.94);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .22s ease-out}
+.bar.on{transform:none}
+.bar img{width:44px;height:44px;border-radius:2px}
+.bar .t{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .t small{display:block;font-size:12px;font-weight:450;color:var(--ivory-2)}
+.bar .btn{padding:10px 20px;min-height:44px;font-size:15px}
+@media(max-width:859px){body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}}
+@media(min-width:860px){.bar{display:none}}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -133,34 +160,44 @@ h2.archive{margin-bottom:10px}
 <main>
 
 <article class="song">
-  <div>
+  <div class="side">
     <div class="cover"><img src="/assets/covers/real-time-only-640.webp" width="640" height="640" alt="Real Time Only cover" decoding="async" fetchpriority="high"></div>
-    
-  </div>
-  <div>
     <p class="label">Single</p>
-    <h1 class="row">Real Time Only</h1>
+    <h1 class="row">Real Time <span class="key">Only</span></h1>
     <p class="meta">Velvet Funk · August 3, 2025 · 4:00</p>
     <div class="listen">
       <a class="btn" href="/go/real-time-only/ytm/">YouTube Music</a><a class="btn alt" href="/go/real-time-only/spotify/">Spotify</a>
     </div>
   </div>
-</article>
-
-<div class="credits">
+  <div class="body">
+    
+    <div class="credits">
   <p>Released August 3, 2025. ISRC CALVP2589166.</p>
 </div>
-<p class="next label">Latest release</p>
-<p class="next"><a class="row" href="/songs/cant-fake-the-fire/">Can&#39;t Fake The Fire</a></p>
-<p class="next"><a class="row" href="/music/">All music</a></p>
-
+    <section class="upnext" aria-label="Latest release">
+      <p class="label">Latest release</p>
+      <a class="nx" href="/songs/leave-it-on-read/"><img src="/assets/img/cover-leave-it-on-read-560.webp" width="88" height="88" alt="" loading="lazy" decoding="async"><span class="row">Leave It On Read</span></a>
+      <p class="follow">Follow Velvet Funk on <a href="https://www.youtube.com/@VelvetFunk?sub_confirmation=1">YouTube</a>, <a href="https://www.instagram.com/velvet.funk/">Instagram</a>, <a href="https://www.tiktok.com/@velvet.funk">TikTok</a> and <a href="https://open.spotify.com/artist/1oCgOGxyjqDexacJlm9Scu">Spotify</a>.</p>
+      <p class="all"><a href="/music/">All music</a></p>
+    </section>
+  </div>
+</article>
 </main>
+<div class="bar" id="bar" aria-hidden="true">
+  <img src="/assets/covers/real-time-only-640.webp" width="44" height="44" alt="" decoding="async">
+  <div class="t">Real Time Only<small>Velvet Funk</small></div>
+  <a class="btn" href="/go/real-time-only/ytm/" tabindex="-1" aria-label="Listen to Real Time Only">Listen</a>
+</div>
 <footer>
   <img src="/assets/img/logo-ivory.webp" width="800" height="174" alt="Velvet Funk" loading="lazy">
   <p id="ai-disclosure">AI disclosure: Velvet Funk is an AI music project, produced by regius77. The vocals, some of the instruments, and every face, image and video on this site are generated with artificial intelligence.</p>
   <p>No cookies. We count visits and clicks, nothing about you.</p>
 </footer>
 
+<script>
+(function(){var bar=document.getElementById('bar'),l=document.querySelector('.side .listen');if(!bar||!l||!('IntersectionObserver' in window))return;
+new IntersectionObserver(function(en){var on=!en[0].isIntersecting&&en[0].boundingClientRect.top<0;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',!on);bar.querySelectorAll('a').forEach(function(x){x.tabIndex=on?0:-1;});}).observe(l);})();
+</script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "22ea690ba7084218b8bd7e3871b2f800"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
