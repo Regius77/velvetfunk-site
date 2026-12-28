@@ -12,10 +12,10 @@
 <meta property="og:url" content="https://velvetfunk.com/songs/stuck-on-you/">
 <meta property="og:title" content="Stuck On You lyrics | Velvet Funk">
 <meta property="og:description" content="Stuck On You by Velvet Funk, a single from May 10, 2025. Listen on YouTube Music or Spotify, and read the lyrics.">
-<meta property="og:image" content="https://velvetfunk.com/assets/img/stuck-on-you-560.webp">
-<meta property="og:image:alt" content="Stuck On You cover">
-<meta name="twitter:image" content="https://velvetfunk.com/assets/img/stuck-on-you-560.webp">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://velvetfunk.com/assets/og-soy-teaser-1200x630.jpg">
+<meta property="og:image:alt" content="Still from the Stuck On You video">
+<meta name="twitter:image" content="https://velvetfunk.com/assets/og-soy-teaser-1200x630.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Stuck On You lyrics | Velvet Funk">
 <meta name="twitter:description" content="Stuck On You by Velvet Funk, a single from May 10, 2025. Listen on YouTube Music or Spotify, and read the lyrics.">
 <meta name="theme-color" content="#0f0b0a">
@@ -127,6 +127,18 @@ h2.archive{margin-bottom:10px}
 @media(max-width:859px){body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}}
 @media(min-width:860px){.bar{display:none}}
 @media(prefers-reduced-motion:reduce){.bar{transition:none}}
+/* videoclip 29/12: accanto alla copertina sul computer, al suo posto sul telefono */
+.clip{position:relative;display:block;text-decoration:none;color:var(--ivory)}
+.clip .pic{position:relative;display:block}
+.clip img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:2px;background:var(--ink-2)}
+.clip .cap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px;margin-top:14px}
+.clip .cap .row{font-size:clamp(26px,3vw,42px)}
+.clip .cap .when{font-size:15px;color:var(--ivory-2)}
+.clip .play{position:absolute;left:18px;bottom:18px;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--ivory)}
+.clip .play svg{width:24px;margin-left:5px}
+a.clip:hover .row{color:#F0AF76}
+@media(max-width:859px){main{padding-top:24px}.song .cover{display:none}}
+@media(min-width:860px){.song .side{grid-column:1;grid-row:1/span 2}.song .clip,.song .body{grid-column:2}}
 </style>
 <script type="application/ld+json">
 {
@@ -169,6 +181,10 @@ h2.archive{margin-bottom:10px}
 <main>
 
 <article class="song">
+<div class="clip">
+  <img src="/assets/img/stuck-on-you-teaser-1440.webp" srcset="/assets/img/stuck-on-you-teaser-720.webp 720w, /assets/img/stuck-on-you-teaser-1440.webp 1440w" sizes="(min-width:860px) 728px, 92vw" width="1440" height="810" alt="A woman standing in a lit doorway, seen in silhouette" fetchpriority="high">
+  <div class="cap"><span class="row">Official <span class="key">video</span></span><span class="when">January 14, 2027</span></div>
+</div>
   <div class="side">
     <div class="cover"><img src="/assets/img/stuck-on-you-560.webp" width="640" height="640" alt="Stuck On You cover" decoding="async" fetchpriority="high"></div>
     <p class="label">Single</p>
